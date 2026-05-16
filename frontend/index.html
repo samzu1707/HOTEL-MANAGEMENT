@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hotel Management System - Book rooms and manage reservations">
+    <meta name="author" content="Hotel Management Team">
+    <title>Hotel Management System - Home</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome for Icons (Optional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <div class="navbar-logo">
+                <h1>🏨 Hotel Management System</h1>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Available Rooms</a></li>
+                <li><a href="booking.html" class="nav-link">Book Room</a></li>
+                <li><a href="customer.html" class="nav-link">Register Customer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Our Hotel</h1>
+                <p>Experience luxury and comfort with our world-class service</p>
+                <a href="booking.html" class="btn btn-primary">Book Now</a>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="statistics-section">
+            <h2>Hotel Statistics</h2>
+            <div class="stats-grid">
+                <!-- Total Customers Stat -->
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>Total Customers</h3>
+                        <p class="stat-value" id="totalCustomers">0</p>
+                    </div>
+                </div>
+
+                <!-- Total Rooms Stat -->
+                <div class="stat-card">
+                    <div class="stat-icon">🛏️</div>
+                    <div class="stat-content">
+                        <h3>Total Rooms</h3>
+                        <p class="stat-value" id="totalRooms">0</p>
+                    </div>
+                </div>
+
+                <!-- Available Rooms Stat -->
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>Available Rooms</h3>
+                        <p class="stat-value" id="availableRooms">0</p>
+                    </div>
+                </div>
+
+                <!-- Occupied Rooms Stat -->
+                <div class="stat-card">
+                    <div class="stat-icon">🔒</div>
+                    <div class="stat-content">
+                        <h3>Occupied Rooms</h3>
+                        <p class="stat-value" id="occupiedRooms">0</p>
+                    </div>
+                </div>
+
+                <!-- Total Revenue Stat -->
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>Total Revenue</h3>
+                        <p class="stat-value" id="totalRevenue">$0</p>
+                    </div>
+                </div>
+
+                <!-- Confirmed Bookings Stat -->
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3>Confirmed Bookings</h3>
+                        <p class="stat-value" id="confirmedBookings">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2>Our Services</h2>
+            <div class="features-grid">
+                <!-- Room Booking Feature -->
+                <div class="feature-card">
+                    <h3>🏠 Easy Room Booking</h3>
+                    <p>Simple and quick booking process. Find and book your perfect room in minutes.</p>
+                    <a href="rooms.html" class="btn btn-secondary">Browse Rooms</a>
+                </div>
+
+                <!-- Customer Management Feature -->
+                <div class="feature-card">
+                    <h3>👤 Customer Management</h3>
+                    <p>Register your details and manage your bookings and reservations easily.</p>
+                    <a href="customer.html" class="btn btn-secondary">Register</a>
+                </div>
+
+                <!-- Payment Processing Feature -->
+                <div class="feature-card">
+                    <h3>💳 Secure Payments</h3>
+                    <p>Multiple payment options available. Secure and encrypted transactions.</p>
+                </div>
+
+                <!-- Support Feature -->
+                <div class="feature-card">
+                    <h3>📞 24/7 Support</h3>
+                    <p>Our customer support team is available 24/7 to help you.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Access Section -->
+        <section class="quick-access">
+            <h2>Quick Access</h2>
+            <div class="quick-buttons">
+                <a href="rooms.html" class="quick-btn">
+                    <span class="btn-icon">🔍</span>
+                    <span class="btn-text">Find Available Rooms</span>
+                </a>
+                <a href="booking.html" class="quick-btn">
+                    <span class="btn-icon">📅</span>
+                    <span class="btn-text">Make a Booking</span>
+                </a>
+                <a href="customer.html" class="quick-btn">
+                    <span class="btn-icon">📝</span>
+                    <span class="btn-text">Register as Customer</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Hotel Management System. All rights reserved.</p>
+            <p>Built with ❤️ for seamless hotel management</p>
+            <p>Contact: info@hotelmanagement.com | Phone: 1-800-HOTEL-24</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script>
+        // Load statistics when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStatistics();
+        });
+    </script>
+</body>
+</html>

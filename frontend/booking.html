@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Room - Hotel Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <h1>🏨 Hotel Management System</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Available Rooms</a></li>
+                <li><a href="booking.html" class="nav-link active">Book Room</a></li>
+                <li><a href="customer.html" class="nav-link">Register Customer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>📅 Book a Room</h1>
+            <p>Fill in the booking details and confirm your reservation</p>
+        </div>
+
+        <!-- Booking Form Section -->
+        <section class="booking-section">
+            <div class="form-container">
+                <h2>Booking Details</h2>
+                <form id="bookingForm" class="form-horizontal">
+                    
+                    <!-- Step Indicator -->
+                    <div class="step-indicator">
+                        <div class="step active" id="step1">
+                            <span>1</span>
+                            <p>Customer Info</p>
+                        </div>
+                        <div class="step" id="step2">
+                            <span>2</span>
+                            <p>Room Selection</p>
+                        </div>
+                        <div class="step" id="step3">
+                            <span>3</span>
+                            <p>Booking Details</p>
+                        </div>
+                        <div class="step" id="step4">
+                            <span>4</span>
+                            <p>Confirmation</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 1: Customer Information -->
+                    <fieldset class="form-section" id="customerStep">
+                        <legend>Step 1: Select or Create Customer</legend>
+                        
+                        <div class="form-group">
+                            <label for="customerSelect">Select Existing Customer:</label>
+                            <select id="customerSelect" class="form-control" onchange="handleCustomerChange()">
+                                <option value="">-- Select Customer --</option>
+                                <option value="new">+ Create New Customer</option>
+                            </select>
+                        </div>
+
+                        <!-- New Customer Form (Hidden by default) -->
+                        <div id="newCustomerForm" class="hidden-section">
+                            <h3>Register New Customer</h3>
+                            
+                            <div class="form-group">
+                                <label for="customerName">Full Name: *</label>
+                                <input type="text" id="customerName" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number: *</label>
+                                <input type="tel" id="customerPhone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerEmail">Email Address: *</label>
+                                <input type="email" id="customerEmail" class="form-control" placeholder="Enter your email address" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerAddress">Address: *</label>
+                                <textarea id="customerAddress" class="form-control" placeholder="Enter your address" rows="3" required></textarea>
+                            </div>
+
+                            <button type="button" class="btn btn-secondary" onclick="createNewCustomer()">
+                                Register Customer
+                            </button>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)" style="margin-top: 20px;">
+                            Next: Select Room
+                        </button>
+                    </fieldset>
+
+                    <!-- STEP 2: Room Selection -->
+                    <fieldset class="form-section hidden" id="roomStep">
+                        <legend>Step 2: Select Your Room</legend>
+                        
+                        <div class="form-group">
+                            <label for="checkIn">Check-in Date: *</label>
+                            <input type="date" id="checkIn" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkOut">Check-out Date: *</label>
+                            <input type="date" id="checkOut" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numberOfGuests">Number of Guests: *</label>
+                            <input type="number" id="numberOfGuests" class="form-control" min="1" max="10" value="1" required>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" onclick="findAvailableRooms()">
+                            Find Available Rooms
+                        </button>
+
+                        <!-- Available Rooms Display -->
+                        <div id="availableRoomsDisplay" style="margin-top: 20px;"></div>
+
+                        <div style="margin-top: 20px; display: flex; gap: 10px;">
+                            <button type="button" class="btn btn-secondary" onclick="previousStep(1)">
+                                Back
+                            </button>
+                            <button type="button" class="btn btn-primary" id="nextRoomBtn" onclick="nextStep(3)" disabled>
+                                Next: Booking Details
+                            </button>
+                        </div>
+                    </fieldset>
+
+                    <!-- STEP 3: Booking Details -->
+                    <fieldset class="form-section hidden" id="bookingDetailsStep">
+                        <legend>Step 3: Confirm Booking Details</legend>
+                        
+                        <div class="booking-summary">
+                            <h3>Booking Summary</h3>
+                            <div id="summaryDisplay" class="summary-box">
+                                <!-- Summary will be displayed here -->
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests (Optional):</label>
+                            <textarea id="specialRequests" class="form-control" placeholder="Any special requests for your stay?" rows="4"></textarea>
+                        </div>
+
+                        <div style="margin-top: 20px; display: flex; gap: 10px;">
+                            <button type="button" class="btn btn-secondary" onclick="previousStep(2)">
+                                Back
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(4)">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </fieldset>
+
+                    <!-- STEP 4: Confirmation -->
+                    <fieldset class="form-section hidden" id="confirmationStep">
+                        <legend>Step 4: Booking Confirmation</legend>
+                        
+                        <div id="confirmationMessage" class="confirmation-box">
+                            <!-- Confirmation will be displayed here -->
+                        </div>
+
+                        <div style="margin-top: 20px; display: flex; gap: 10px;">
+                            <a href="index.html" class="btn btn-primary">Return to Home</a>
+                            <a href="rooms.html" class="btn btn-secondary">Browse More Rooms</a>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+        </section>
+
+        <!-- Booking Status Messages -->
+        <div id="bookingMessages"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Hotel Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

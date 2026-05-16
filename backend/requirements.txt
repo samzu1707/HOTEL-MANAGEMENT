@@ -1,0 +1,33 @@
+"""
+Requirements.txt for Hotel Management System
+Contains all Python package dependencies
+
+Install using: pip install -r requirements.txt
+"""
+
+# Flask Framework - Core framework for building the web application
+Flask==2.3.3
+
+# Flask-CORS - Handle Cross-Origin Resource Sharing
+Flask-CORS==4.0.0
+
+# MySQL Connector - Python driver for MySQL database
+mysql-connector-python==8.0.33
+
+# python-dotenv - For loading environment variables (optional)
+python-dotenv==1.0.0
+
+# Werkzeug - WSGI utilities for Flask
+Werkzeug==2.3.7
+
+# Jinja2 - Template engine used by Flask
+Jinja2==3.1.2
+
+# Itsdangerous - For data signing (used by Flask sessions)
+itsdangerous==2.1.2
+
+# Click - Command-line interface creation kit
+Click==8.1.6
+
+# MarkupSafe - For safe string escaping
+MarkupSafe==2.1.3

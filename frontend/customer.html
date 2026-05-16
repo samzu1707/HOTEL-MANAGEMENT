@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Customer - Hotel Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <h1>🏨 Hotel Management System</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="rooms.html" class="nav-link">Available Rooms</a></li>
+                <li><a href="booking.html" class="nav-link">Book Room</a></li>
+                <li><a href="customer.html" class="nav-link active">Register Customer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>👤 Register as Customer</h1>
+            <p>Join our hotel management system to start making bookings</p>
+        </div>
+
+        <!-- Registration Form Section -->
+        <section class="registration-section">
+            <div class="form-container registration-container">
+                <h2>Customer Registration Form</h2>
+                
+                <!-- Alert Messages -->
+                <div id="registrationMessages"></div>
+
+                <!-- Registration Form -->
+                <form id="customerRegistrationForm" class="form-vertical">
+                    
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="regFullName">Full Name: <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="regFullName" 
+                            class="form-control" 
+                            placeholder="Enter your full name"
+                            minlength="2"
+                            maxlength="100"
+                            required>
+                        <small class="form-help">Minimum 2 characters</small>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="regPhone">Phone Number: <span class="required">*</span></label>
+                        <input 
+                            type="tel" 
+                            id="regPhone" 
+                            class="form-control" 
+                            placeholder="Enter your phone number (10+ digits)"
+                            pattern="[0-9]{10,}"
+                            required>
+                        <small class="form-help">At least 10 digits required</small>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="form-group">
+                        <label for="regEmail">Email Address: <span class="required">*</span></label>
+                        <input 
+                            type="email" 
+                            id="regEmail" 
+                            class="form-control" 
+                            placeholder="Enter your email address"
+                            required>
+                        <small class="form-help">We'll use this for booking confirmation</small>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group">
+                        <label for="regAddress">Address: <span class="required">*</span></label>
+                        <textarea 
+                            id="regAddress" 
+                            class="form-control" 
+                            placeholder="Enter your full address"
+                            rows="4"
+                            minlength="10"
+                            maxlength="255"
+                            required></textarea>
+                        <small class="form-help">Please provide your complete address</small>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="form-group">
+                        <label for="regComment">Additional Comments (Optional):</label>
+                        <textarea 
+                            id="regComment" 
+                            class="form-control" 
+                            placeholder="Any additional information you'd like to share?"
+                            rows="3"
+                            maxlength="255"></textarea>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input 
+                                type="checkbox" 
+                                id="agreeTerms" 
+                                required>
+                            <span>I agree to the Terms and Conditions</span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Register as Customer
+                    </button>
+
+                    <!-- Reset Button -->
+                    <button type="reset" class="btn btn-secondary">
+                        Clear Form
+                    </button>
+                </form>
+
+                <!-- Already Registered -->
+                <div class="already-registered">
+                    <p>Already registered? <a href="booking.html">Book a room now!</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- View Registered Customers Section -->
+        <section class="customers-section">
+            <h2>📋 View Registered Customers</h2>
+            <div class="customers-container">
+                <button type="button" class="btn btn-secondary" onclick="loadRegisteredCustomers()">
+                    Load Registered Customers
+                </button>
+                
+                <!-- Customers Table -->
+                <div id="customersTableContainer" style="margin-top: 20px;"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Hotel Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/customer.js"></script>
+    <script>
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('customerRegistrationForm');
+            
+            // Handle form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerCustomer();
+            });
+        });
+    </script>
+</body>
+</html>
